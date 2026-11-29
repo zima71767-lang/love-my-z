@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>یک نامه برای میلیا 💜</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;
+font-family:Tahoma,Arial,sans-serif;color:#f8efff;
+background:radial-gradient(circle at 50% 35%,#321744 0,#130d1b 42%,#050507 100%)}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,#0009 100%)}
+.spark{position:fixed;color:#cda6ff;opacity:.75;animation:twinkle 2.5s infinite alternate}
+.s1{top:12%;left:15%}.s2{top:22%;right:18%;animation-delay:.8s}.s3{bottom:17%;left:24%;animation-delay:1.3s}.s4{bottom:24%;right:12%;animation-delay:.4s}
+@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+.wrap{width:min(90vw,430px);text-align:center;position:relative;z-index:1}
+h1{font-size:clamp(20px,5vw,27px);font-weight:600;color:#e6caff;text-shadow:0 0 18px #b76bff;margin:0 0 12px}
+.hint{color:#c7b5d5;font-size:14px;margin-bottom:32px}
+.envelope{width:270px;height:180px;margin:0 auto;position:relative;cursor:pointer;filter:drop-shadow(0 15px 25px #000b);perspective:800px}
+.back{position:absolute;inset:0;background:linear-gradient(145deg,#a66ae0,#60318b);border-radius:9px}
+.paper{position:absolute;left:15px;right:15px;bottom:9px;height:145px;background:#fbf5ff;color:#3b2050;border-radius:7px;padding:22px 12px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1.9;box-shadow:0 3px 15px #0005;transition:transform .8s ease;z-index:2}
+.front{position:absolute;inset:0;background:linear-gradient(135deg,#7d42ad,#4b216e);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 9px 9px;z-index:3}
+.flap{position:absolute;inset:0;background:linear-gradient(145deg,#c18af0,#7843a5);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .75s ease;z-index:4;filter:drop-shadow(0 3px 3px #35124f)}
+.seal{position:absolute;z-index:5;left:50%;top:53%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e5c4ff,#a86de1);color:#38194e;font-size:22px;box-shadow:0 0 18px #d7a7ff}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .paper{transform:translateY(-115px);transition-delay:.25s}
+.envelope.open .seal{opacity:0;transition:.2s}
+.note{margin:28px auto 0;min-height:54px;color:#f1dfff;font-size:17px;line-height:2;text-shadow:0 0 14px #b66aff;opacity:0;transform:translateY(8px);transition:.6s}
+.note.show{opacity:1;transform:translateY(0)}
+button{margin-top:18px;border:1px solid #bd8be9;background:#251332;color:#ead5ff;padding:11px 20px;border-radius:24px;font-size:14px;cursor:pointer;box-shadow:0 0 16px #8b45b855}
+button:focus-visible,.envelope:focus-visible{outline:2px solid white;outline-offset:5px}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span>
+<main class="wrap">
+<h1>یک نامه‌ی کوچولو برای تو 💜</h1>
+<div class="hint" id="hint">برای باز کردن نامه روی پاکت بزن</div>
+<div class="envelope" id="env" role="button" tabindex="0" aria-label="باز کردن نامه">
+<div class="back"></div>
+<div class="paper">میلیای دیوونه‌ی<br>دوست‌داشتنی 😁😊🙃</div>
+<div class="front"></div><div class="flap"></div><div class="seal">♥</div>
+</div>
+<div class="note" id="note">💜🖤</div>
+<button id="again" type="button" hidden>دوباره ببندش</button>
+</main>
+<script>
+const env=document.getElementById('env'), note=document.getElementById('note'), hint=document.getElementById('hint'), again=document.getElementById('again');
+function toggle(){const opened=env.classList.toggle('open');note.classList.toggle('show',opened);hint.textContent=opened?'این نامه فقط برای توئه 💜':'برای باز کردن نامه روی پاکت بزن';again.hidden=!opened;}
+env.addEventListener('click',toggle);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+again.addEventListener('click',toggle);
+</script>
+</body></html>
